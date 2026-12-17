@@ -25,7 +25,6 @@ const NAV = [
   { href: "#goodies", label: "Goodies" },
   { href: "#infos", label: "Infos pratiques" },
   { href: "#ambassadeurs", label: "Ambassadeurs" },
-  { href: "#billets", label: "Billetterie" },
 ]
 
 const BAND = [
@@ -192,7 +191,7 @@ export default function App() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <TicketButton className="px-4 py-2 text-sm sm:px-5 sm:text-base">Billets</TicketButton>
+            <TicketButton className="px-4 py-2 text-sm sm:px-5 sm:text-base">Billetterie</TicketButton>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
@@ -350,22 +349,45 @@ export default function App() {
                       <h3 className="mt-2 font-display text-3xl sm:text-4xl">{d.title}</h3>
                       <p className="mt-1 font-bold text-crepuscule">{d.hours}</p>
                       <ul className="mt-6 space-y-4">
-                        {d.slots.map((sl) => (
-                          <li key={sl.time} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20">
-                            <p className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-display text-xl text-crepuscule">{sl.time}</span>
-                              <span
-                                className={cn(
-                                  "rounded-full px-3 py-0.5 text-sm font-bold",
-                                  sl.price === "Gratuit" ? "bg-white text-nuit" : "bg-manche text-white"
-                                )}
-                              >
-                                {sl.price}
-                              </span>
-                            </p>
-                            <p className="mt-1 text-lg leading-snug">{sl.label}</p>
-                          </li>
-                        ))}
+                        {d.slots.map((sl) => {
+                          const paid = sl.price !== "Gratuit"
+                          const body = (
+                            <>
+                              <p className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-display text-xl text-crepuscule">{sl.time}</span>
+                                <span
+                                  className={cn(
+                                    "rounded-full px-3 py-0.5 text-sm font-bold",
+                                    paid ? "bg-manche text-white" : "bg-white text-nuit"
+                                  )}
+                                >
+                                  {sl.price}
+                                </span>
+                              </p>
+                              <p className="mt-1 text-lg leading-snug">{sl.label}</p>
+                              {paid && (
+                                <span className="mt-3 inline-flex items-center gap-2 font-display text-lg text-white">
+                                  Réserver ma place
+                                  <span aria-hidden className="transition group-hover/cta:translate-x-1">→</span>
+                                </span>
+                              )}
+                            </>
+                          )
+                          return (
+                            <li key={sl.time}>
+                              {paid ? (
+                                <a
+                                  href="#billets"
+                                  className="group/cta block rounded-2xl bg-manche/25 p-4 ring-2 ring-manche transition hover:-translate-y-0.5 hover:bg-manche/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                >
+                                  {body}
+                                </a>
+                              ) : (
+                                <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20">{body}</div>
+                              )}
+                            </li>
+                          )
+                        })}
                       </ul>
                       </div>
                     </div>
