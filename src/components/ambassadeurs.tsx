@@ -314,47 +314,6 @@ function AmbassadeursContent() {
 const OPEN_EVENT = "ga:ambassadeurs"
 export const openAmbassadeurs = () => window.dispatchEvent(new Event(OPEN_EVENT))
 
-/** Encart sur la page : résumé + bouton qui ouvre le popup. */
-export function AmbassadeursTeaser() {
-  return (
-    <section id="ambassadeurs" className="relative -mt-12 scroll-mt-20 overflow-hidden rounded-t-[2.5rem] bg-nuit px-5 pt-24 pb-32 text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
-        <BlurFade inView>
-          <p className="inline-block rounded-full bg-manche px-4 py-1 text-sm font-bold uppercase tracking-wider">Programme ambassadeurs</p>
-          <h2 className="mt-5 font-display text-5xl leading-[0.95] sm:text-6xl">
-            Fais souffler <span className="text-ciel">Grand Air</span> sur ton réseau.
-          </h2>
-          <p className="mt-6 max-w-xl text-lg text-white/85">
-            20 ambassadeurs, un code perso, des places à <strong>10 €</strong> à vendre à ton réseau. Découvre le rôle et candidate en 3 étapes.
-          </p>
-          <ShimmerButton
-            type="button"
-            onClick={openAmbassadeurs}
-            background="#ff5a1f"
-            shimmerColor="#ffffff"
-            borderRadius="999px"
-            className="mt-8 px-7 py-3 font-display text-lg text-white shadow-[0_6px_0_#9bd8ff]"
-          >
-            Devenir ambassadeur
-          </ShimmerButton>
-        </BlurFade>
-        <BlurFade inView delay={0.1}>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-[2rem] bg-ciel p-6 text-nuit">
-              <p className="font-display text-6xl leading-none">20</p>
-              <p className="mt-2 font-bold">ambassadeurs maximum</p>
-            </div>
-            <div className="rounded-[2rem] bg-manche p-6">
-              <p className="font-display text-6xl leading-none">10 €</p>
-              <p className="mt-2 font-bold">la place vendue <span className="line-through opacity-70">12 €</span></p>
-            </div>
-          </div>
-        </BlurFade>
-      </div>
-    </section>
-  )
-}
-
 /** Popup avec tout le programme et le questionnaire. */
 export function AmbassadeursModal() {
   const [open, setOpen] = useState(false)

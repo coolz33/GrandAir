@@ -6,7 +6,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { WordRotate } from "@/components/ui/word-rotate"
 import { CupWaves } from "@/components/waves"
 import { Ambiance } from "@/components/ambiance"
-import { AmbassadeursModal, AmbassadeursTeaser, openAmbassadeurs } from "@/components/ambassadeurs"
+import { AmbassadeursModal, openAmbassadeurs } from "@/components/ambassadeurs"
 import { ProgrammeDetail } from "@/components/programme-detail"
 import { Picto, type PictoName } from "@/components/pictos"
 import { SiteMap } from "@/components/site-map"
@@ -517,9 +517,6 @@ export default function App() {
             />
           </div>
         </section>
-
-        {/* ---------- Ambassadeurs ---------- */}
-        <AmbassadeursTeaser />
 
         {/* ---------- Billetterie ---------- */}
         <Ticketing />
