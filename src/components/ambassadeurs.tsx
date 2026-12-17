@@ -211,7 +211,7 @@ function AmbassadeursContent() {
                     <fieldset className="space-y-6">
                       <legend className="mb-4 font-display text-2xl">2 · Tes réseaux</legend>
                       <div>
-                        <p className="text-sm font-bold">Sur quels réseaux es-tu actif·ve ?</p>
+                        <p className="text-sm font-bold">Sur quels réseaux es-tu actif·ve ?</p>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {NETWORKS.map((n) => (
                             <button

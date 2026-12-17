@@ -46,7 +46,7 @@ const DAYS = [
     text: "text-white",
     slots: [
       { time: "14h – 19h", label: "Marché de 30 créateurs, food trucks, stands d'associations", price: "Gratuit" },
-      { time: "19h – 1h", label: "Soirée concerts : 5 groupes lyonnais", price: "12 € prévente · 15 € sur place" },
+      { time: "19h – 1h", label: "Soirée concerts : 5 groupes lyonnais", price: "12 € prévente · 15 € sur place" },
     ],
     img: "img/samedi-concert-parc.jpg",
     alt: "Foule devant une scène de concert dans un parc, au coucher du soleil",
@@ -397,7 +397,7 @@ export default function App() {
             </div>
             <ProgrammeDetail />
             <CtaRow
-              text={<>Seule la soirée concerts est payante : <span className="text-manche">12 € en prévente</span>.</>}
+              text={<>Seule la soirée concerts est payante : <span className="text-manche">12 € en prévente</span>.</>}
               primary={{ label: "Prendre mon billet", href: "#billets" }}
               secondary={{ label: "Voir le plan du site", href: "#plan" }}
             />
@@ -427,7 +427,7 @@ export default function App() {
           <div className="mx-auto max-w-6xl">
             <CtaRow
               dark
-              text={<>Tu veux faire souffler Grand Air avec nous ?</>}
+              text={<>Tu veux faire souffler Grand Air avec nous ?</>}
               primary={{ label: "Devenir ambassadeur", onClick: openAmbassadeurs }}
               secondary={{ label: "Prendre mon billet", href: "#billets" }}
             />
@@ -511,7 +511,7 @@ export default function App() {
               <SiteMap />
             </div>
             <CtaRow
-              text={<>Tout est prêt ? <span className="text-manche">On se voit au parc</span> les 29 et 30 mai.</>}
+              text={<>Tout est prêt ? <span className="text-manche">On se voit au parc</span> les 29 et 30 mai.</>}
               primary={{ label: "Prendre mon billet", href: "#billets" }}
               secondary={{ label: "Revoir le programme", href: "#programme" }}
             />
@@ -526,7 +526,7 @@ export default function App() {
           <BlurFade inView>
             <Logo className="mx-auto w-56 md:w-72" />
             <p className="mx-auto mt-6 max-w-lg text-xl font-bold">
-              On fait du vent, vous récoltez le grand air. À très vite au parc !
+              On fait du vent, vous récoltez le grand air. À très vite au parc !
             </p>
             <div className="mt-8">
               <TicketButton>Je prends l'air</TicketButton>

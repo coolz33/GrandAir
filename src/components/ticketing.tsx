@@ -160,7 +160,7 @@ export function Ticketing() {
           </p>
           <h2 className="mt-4 font-display text-4xl text-nuit sm:text-5xl md:text-6xl">Prends ton bol d'air</h2>
           <p className="mt-3 max-w-xl text-lg">
-            Seule la soirée concerts du samedi est payante : 12 € en prévente ici, 15 € sur place. Tout le reste est gratuit.
+            Seule la soirée concerts du samedi est payante : 12 € en prévente ici, 15 € sur place. Tout le reste est gratuit.
           </p>
         </BlurFade>
 
@@ -295,7 +295,7 @@ export function Ticketing() {
 
                 <label className="mt-4 block rounded-2xl bg-ciel-pale p-3">
                   <span className="text-sm font-bold">Code ambassadeur (facultatif)</span>
-                  <span className="block text-xs text-nuit/60">Un ambassadeur t'a donné un code ? La soirée passe à 10 €.</span>
+                  <span className="block text-xs text-nuit/60">Un ambassadeur t'a donné un code ? La soirée passe à 10 €.</span>
                   <input
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -307,7 +307,7 @@ export function Ticketing() {
                     )}
                   />
                   <span id="code-etat" aria-live="polite" className="mt-1 block text-xs font-bold">
-                    {codeOk ? <span className="text-parc">✓ Code appliqué : soirée concerts à 10 €</span> : code ? <span className="text-manche">Format attendu : GA-XXXX</span> : null}
+                    {codeOk ? <span className="text-parc">✓ Code appliqué : soirée concerts à 10 €</span> : code ? <span className="text-manche">Format attendu : GA-XXXX</span> : null}
                   </span>
                 </label>
                 {onlyKids && (

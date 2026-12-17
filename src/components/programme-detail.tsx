@@ -41,7 +41,7 @@ const DAYS: { id: string; label: string; date: string; tone: string; items: Item
       { time: "10h30 – 18h", title: "Ateliers enfants", text: "Tissage, modelage d'argile, peinture… En continu, gratuits, encadrés par des animateurs.", place: "Brunch & ateliers", picto: "brunch", highlight: true },
       { time: "11h – 19h", title: "Marché & food trucks", text: "Les créateurs et les food trucks reviennent pour la journée.", place: "Marché · Food trucks", picto: "marche" },
       { time: "14h – 18h", title: "Scène ouverte", text: "Musique, danse, slam : inscriptions sur place à l'accueil.", place: "Grande scène", picto: "scene" },
-      { time: "18h30", title: "Clôture du festival", text: "On se dit à l'année prochaine — pensez à rendre votre gobelet !", place: "Grande scène", picto: "accueil" },
+      { time: "18h30", title: "Clôture du festival", text: "On se dit à l'année prochaine — pensez à rendre votre gobelet !", place: "Grande scène", picto: "accueil" },
     ],
   },
 ]
