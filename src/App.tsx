@@ -433,7 +433,7 @@ export default function App() {
               <TicketButton>Je prends l'air</TicketButton>
             </div>
           </BlurFade>
-          <CupWaves className="mt-16 h-28 md:h-40" />
+          <CupWaves className="-mx-5 mt-16 h-28 w-[calc(100%+2.5rem)] max-w-none md:h-40" />
         </section>
       </main>
 
