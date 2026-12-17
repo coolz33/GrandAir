@@ -71,7 +71,7 @@ const DAYS = [
 const GOODIES = [
   { src: "img/app_gobelet.png", label: "Le gobelet réutilisable", note: "Consigné, lavé, réutilisé." },
   { src: "img/app_totebag.png", label: "Le tote bag", note: "Pour le marché du dimanche." },
-  { src: "img/app_badges.png", label: "Les badges", note: "À collectionner sur les deux jours." },
+  { src: "img/merchandising.jpg", label: "Le merchandising", note: "Bob, gourde, badges et stickers aux couleurs du festival." },
 ]
 
 const ACCESS: { mode: string; detail: string; bg: string; picto: PictoName }[] = [
@@ -352,8 +352,13 @@ export default function App() {
               {GOODIES.map((g, i) => (
                 <BlurFade key={g.label} inView delay={0.08 * i}>
                   <Float distance={18 + i * 10}><figure className="group rounded-[2rem] bg-white p-6 shadow-[0_8px_0_#9bd8ff] transition hover:-translate-y-1">
-                    <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-ciel-pale">
-                      <img src={g.src} alt={g.label} className="max-h-full w-auto transition duration-500 group-hover:scale-105" />
+                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-ciel-pale">
+                      <img
+                        src={g.src}
+                        alt={g.label}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
                     </div>
                     <figcaption className="mt-4">
                       <p className="font-display text-2xl">{g.label}</p>
