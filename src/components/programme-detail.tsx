@@ -110,8 +110,13 @@ export function ProgrammeDetail() {
                 <p className="font-display text-lg text-manche sm:hidden">{it.time}</p>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-display text-xl text-nuit">{it.title}</p>
-                  <span className={cn("rounded-full px-3 py-0.5 text-xs font-bold", it.paid ? "bg-manche text-white" : "bg-ciel-pale text-nuit")}>
-                    {it.paid ? "Billet soirée" : "Gratuit"}
+                  <span className="flex flex-wrap items-center gap-2">
+                    {it.highlight && (
+                      <span className="rounded-full bg-nuit px-3 py-0.5 text-xs font-bold text-white">★ Temps fort</span>
+                    )}
+                    <span className={cn("rounded-full px-3 py-0.5 text-xs font-bold", it.paid ? "bg-manche text-white" : "bg-ciel-pale text-nuit")}>
+                      {it.paid ? "Billet soirée" : "Gratuit"}
+                    </span>
                   </span>
                 </div>
                 <p className="mt-1 text-nuit/80">{it.text}</p>
