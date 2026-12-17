@@ -397,7 +397,7 @@ export default function App() {
             </div>
             <ProgrammeDetail />
             <CtaRow
-              text={<>Seule la soirée concerts est payante : <span className="text-manche">12 € en prévente</span>.</>}
+              text={<>Seule la soirée concerts est payante{"\u00a0"}:<br /><span className="text-manche">12{"\u00a0"}€ en prévente</span>, au lieu de 15{"\u00a0"}€ sur place.</>}
               primary={{ label: "Prendre mon billet", href: "#billets" }}
               secondary={{ label: "Voir le plan du site", href: "#plan" }}
             />
