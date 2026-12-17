@@ -259,7 +259,7 @@ export default function App() {
                 </h1>
               </BlurFade>
               <BlurFade delay={0.25}>
-                <div className="mt-6 flex flex-col gap-x-3 text-2xl font-bold sm:flex-row sm:items-center sm:text-3xl">
+                <div className="mt-6 flex flex-col gap-x-3 text-2xl font-bold sm:flex-row sm:items-baseline sm:text-3xl">
                   <span>Deux jours de</span>
                   <WordRotate
                     words={["concerts", "ateliers", "brunchs", "marché", "golden hour"]}
