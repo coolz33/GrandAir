@@ -413,7 +413,7 @@ export default function App() {
             {[
               { n: 30, suffix: "", label: "créateurs au marché" },
               { n: 5, suffix: "", label: "groupes lyonnais samedi soir" },
-              { word: "Entrée libre", label: "tout le reste : marché, ateliers et tout le dimanche" },
+              { word: "Entrée libre", label: "au marché, ateliers et toutes les activités du dimanche" },
             ].map((s, i) => (
               <BlurFade key={s.label} inView delay={0.1 * i}>
                 {"word" in s ? (
