@@ -283,12 +283,12 @@ export default function App() {
             </motion.div>
 
             {/* Photo (mobile : sous le texte) */}
-            <div className="-mx-5 md:hidden">
+            <div className="-mr-5 md:hidden">
               <img
                 src="img/hero-parc-concert.png"
                 alt="Le parc en fin de journée : la grande scène, les arbres et le public sur la pelouse"
                 fetchPriority="high"
-                className="hero-photo w-full scale-110"
+                className="hero-photo-mobile w-[112%] max-w-none"
               />
             </div>
           </div>
