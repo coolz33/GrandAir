@@ -48,8 +48,8 @@ const DAYS = [
       { time: "14h – 19h", label: "Marché de 30 créateurs, food trucks, stands d'associations", price: "Gratuit" },
       { time: "19h – 1h", label: "Soirée concerts : 5 groupes lyonnais", price: "12 € prévente · 15 € sur place" },
     ],
-    img: "img/samedi-concert-parc.jpg",
-    alt: "Foule devant une scène de concert dans un parc, au coucher du soleil",
+    img: "img/samedi-coucher-soleil.jpg",
+    alt: "Vue d'en haut : la foule danse devant la grande scène du parc, entourée d'arbres, au coucher du soleil",
     glow: ["#9bd8ff", "#ffb0d0"],
   },
   {
