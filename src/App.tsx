@@ -554,7 +554,12 @@ export default function App() {
             <button type="button" onClick={openConfidentialite} className="font-bold underline decoration-white/60 decoration-2 underline-offset-4 hover:decoration-white">
               Confidentialité & RGPD
             </button>
-            <span>Site conçu par l'agence ÉCHO</span>
+            <span>
+              Site conçu par{" "}
+              <a href="https://coolz33.github.io/echo/" target="_blank" rel="noreferrer" className="font-bold underline decoration-white/60 decoration-2 underline-offset-4 hover:decoration-white">
+                l'agence ÉCHO
+              </a>
+            </span>
           </p>
         </div>
       </footer>
