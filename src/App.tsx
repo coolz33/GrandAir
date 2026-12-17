@@ -511,7 +511,7 @@ export default function App() {
               <SiteMap />
             </div>
             <CtaRow
-              text={<>Tout est prêt ? <span className="text-manche">On se voit au parc</span> les 29 et 30 mai.</>}
+              text={<>Tout est prêt ?<br /><span className="text-manche">On se voit au parc</span> les 29 et 30 mai.</>}
               primary={{ label: "Prendre mon billet", href: "#billets" }}
               secondary={{ label: "Revoir le programme", href: "#programme" }}
             />
