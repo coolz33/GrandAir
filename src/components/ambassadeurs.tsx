@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react"
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import { AnimatePresence, motion } from "motion/react"
 
 import { BlurFade } from "@/components/ui/blur-fade"
@@ -64,7 +64,7 @@ function Field({ label, children, hint }: { label: string; children: ReactNode; 
 
 const input = "w-full rounded-xl border-2 border-nuit/25 bg-white px-4 py-2.5 outline-none transition focus:border-manche"
 
-export function Ambassadeurs() {
+function AmbassadeursContent() {
   const [step, setStep] = useState(0)
   const [f, setF] = useState<Form>(EMPTY)
   const [sent, setSent] = useState(false)
@@ -84,13 +84,13 @@ export function Ambassadeurs() {
   }
 
   return (
-    <section id="ambassadeurs" className="relative -mt-12 scroll-mt-20 overflow-hidden rounded-t-[2.5rem] bg-nuit px-5 pt-24 pb-32 text-white">
+    <div className="px-5 pt-14 pb-12 text-white sm:px-10 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         {/* En-tête */}
         <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]">
           <BlurFade inView>
             <p className="inline-block rounded-full bg-manche px-4 py-1 text-sm font-bold uppercase tracking-wider">Programme ambassadeurs</p>
-            <h2 className="mt-5 font-display text-5xl leading-[0.95] sm:text-6xl">
+            <h2 id="ambassadeurs-titre" className="mt-5 font-display text-4xl leading-[0.95] sm:text-6xl">
               Fais souffler <span className="text-ciel">Grand Air</span> sur ton réseau.
             </h2>
             <p className="mt-6 max-w-xl text-lg text-white/85">
@@ -305,6 +305,122 @@ export function Ambassadeurs() {
           )}
         </div>
       </div>
+    </div>
+  )
+}
+
+/* ---------- Ouverture du popup depuis n'importe où ---------- */
+
+const OPEN_EVENT = "ga:ambassadeurs"
+export const openAmbassadeurs = () => window.dispatchEvent(new Event(OPEN_EVENT))
+
+/** Encart sur la page : résumé + bouton qui ouvre le popup. */
+export function AmbassadeursTeaser() {
+  return (
+    <section id="ambassadeurs" className="relative -mt-12 scroll-mt-20 overflow-hidden rounded-t-[2.5rem] bg-nuit px-5 pt-24 pb-32 text-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <BlurFade inView>
+          <p className="inline-block rounded-full bg-manche px-4 py-1 text-sm font-bold uppercase tracking-wider">Programme ambassadeurs</p>
+          <h2 className="mt-5 font-display text-5xl leading-[0.95] sm:text-6xl">
+            Fais souffler <span className="text-ciel">Grand Air</span> sur ton réseau.
+          </h2>
+          <p className="mt-6 max-w-xl text-lg text-white/85">
+            20 ambassadeurs, un code perso, des places à <strong>10 €</strong> à vendre à ton réseau. Découvre le rôle et candidate en 3 étapes.
+          </p>
+          <ShimmerButton
+            type="button"
+            onClick={openAmbassadeurs}
+            background="#ff5a1f"
+            shimmerColor="#ffffff"
+            borderRadius="999px"
+            className="mt-8 px-7 py-3 font-display text-lg text-white shadow-[0_6px_0_#9bd8ff]"
+          >
+            Devenir ambassadeur
+          </ShimmerButton>
+        </BlurFade>
+        <BlurFade inView delay={0.1}>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="rounded-[2rem] bg-ciel p-6 text-nuit">
+              <p className="font-display text-6xl leading-none">20</p>
+              <p className="mt-2 font-bold">ambassadeurs maximum</p>
+            </div>
+            <div className="rounded-[2rem] bg-manche p-6">
+              <p className="font-display text-6xl leading-none">10 €</p>
+              <p className="mt-2 font-bold">la place vendue <span className="line-through opacity-70">12 €</span></p>
+            </div>
+          </div>
+        </BlurFade>
+      </div>
     </section>
+  )
+}
+
+/** Popup avec tout le programme et le questionnaire. */
+export function AmbassadeursModal() {
+  const [open, setOpen] = useState(false)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const lastFocus = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    const onOpen = () => {
+      lastFocus.current = document.activeElement as HTMLElement | null
+      setOpen(true)
+    }
+    window.addEventListener(OPEN_EVENT, onOpen)
+    if (window.location.hash === "#ambassadeurs") onOpen()
+    return () => window.removeEventListener(OPEN_EVENT, onOpen)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const html = document.documentElement
+    const prev = html.style.overflow
+    html.style.overflow = "hidden"
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => {
+      html.style.overflow = prev
+      window.removeEventListener("keydown", onKey)
+      lastFocus.current?.focus?.()
+    }
+  }, [open])
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="ambassadeurs-modal"
+          data-lenis-prevent
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-nuit/70 backdrop-blur-sm sm:items-center sm:p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ambassadeurs-titre"
+            className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto overscroll-contain rounded-t-[2rem] bg-nuit shadow-2xl ring-1 ring-white/10 sm:rounded-[2.5rem]"
+            initial={{ y: 60, opacity: 0, scale: 0.97 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 40, opacity: 0, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 260, damping: 28 }}
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Fermer"
+              className="sticky top-4 z-10 float-right mr-4 mt-4 grid h-11 w-11 place-items-center rounded-full bg-white font-display text-2xl text-nuit shadow-[0_4px_0_#ff5a1f] transition hover:scale-105"
+            >
+              ×
+            </button>
+            <AmbassadeursContent />
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

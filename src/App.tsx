@@ -6,7 +6,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { WordRotate } from "@/components/ui/word-rotate"
 import { CupWaves } from "@/components/waves"
 import { Ambiance } from "@/components/ambiance"
-import { Ambassadeurs } from "@/components/ambassadeurs"
+import { AmbassadeursModal, AmbassadeursTeaser, openAmbassadeurs } from "@/components/ambassadeurs"
 import { ProgrammeDetail } from "@/components/programme-detail"
 import { Picto, type PictoName } from "@/components/pictos"
 import { SiteMap } from "@/components/site-map"
@@ -92,6 +92,57 @@ function Logo({ className }: { className?: string }) {
   return <img src="img/logo_principal.png" alt="Grand Air" className={cn("h-auto select-none", className)} draggable={false} />
 }
 
+/** Bandeau d'appel à l'action réutilisé entre les sections. */
+function CtaRow({
+  text,
+  primary,
+  secondary,
+  dark = false,
+}: {
+  text: ReactNode
+  primary: { label: string; href?: string; onClick?: () => void }
+  secondary?: { label: string; href?: string; onClick?: () => void }
+  dark?: boolean
+}) {
+  const btn = (b: { label: string; href?: string; onClick?: () => void }, main: boolean) => {
+    const cls = main
+      ? "px-7 py-3 font-display text-lg text-white " + (dark ? "shadow-[0_6px_0_#9bd8ff]" : "shadow-[0_6px_0_#1b1650]")
+      : cn(
+          "inline-flex items-center gap-2 rounded-full border-2 px-6 py-2.5 font-display text-lg transition hover:-translate-y-0.5",
+          dark ? "border-white/70 text-white hover:bg-white hover:text-nuit" : "border-nuit text-nuit hover:bg-nuit hover:text-white",
+        )
+    if (main) {
+      const inner = (
+        <ShimmerButton type="button" onClick={b.onClick} background="#ff5a1f" shimmerColor="#ffffff" borderRadius="999px" className={cls}>
+          {b.label}
+        </ShimmerButton>
+      )
+      return b.href ? <a href={b.href} className="inline-block">{inner}</a> : inner
+    }
+    return b.href ? (
+      <a href={b.href} className={cls}>{b.label} <span aria-hidden>→</span></a>
+    ) : (
+      <button type="button" onClick={b.onClick} className={cls}>{b.label} <span aria-hidden>→</span></button>
+    )
+  }
+  return (
+    <BlurFade inView>
+      <div
+        className={cn(
+          "mt-14 flex flex-col items-start justify-between gap-6 rounded-[2rem] p-6 sm:p-8 md:flex-row md:items-center",
+          dark ? "bg-white/10 ring-1 ring-white/15" : "bg-ciel-pale ring-2 ring-nuit/10",
+        )}
+      >
+        <p className={cn("max-w-xl font-display text-2xl leading-tight sm:text-3xl md:max-w-md lg:max-w-xl", dark ? "text-white" : "text-nuit")}>{text}</p>
+        <div className="flex shrink-0 flex-wrap items-center gap-4">
+          {btn(primary, true)}
+          {secondary && btn(secondary, false)}
+        </div>
+      </div>
+    </BlurFade>
+  )
+}
+
 function TicketButton({ className, children = "Prendre mon billet" }: { className?: string; children?: ReactNode }) {
   return (
     <a href="#billets" className="inline-block">
@@ -135,7 +186,7 @@ export default function App() {
           </a>
           <nav aria-label="Navigation principale" className="hidden gap-7 text-sm font-bold md:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="text-nuit/80 transition hover:text-manche">
+              <a key={n.href} href={n.href} onClick={n.href === "#ambassadeurs" ? (e) => { e.preventDefault(); openAmbassadeurs() } : undefined} className="text-nuit/80 transition hover:text-manche">
                 {n.label}
               </a>
             ))}
@@ -164,7 +215,13 @@ export default function App() {
               <a
                 key={n.href}
                 href={n.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => {
+                  setMenuOpen(false)
+                  if (n.href === "#ambassadeurs") {
+                    e.preventDefault()
+                    openAmbassadeurs()
+                  }
+                }}
                 className="block border-b border-nuit/10 py-3 font-display text-2xl text-nuit last:border-0 hover:text-manche"
               >
                 {n.label}
@@ -317,6 +374,11 @@ export default function App() {
               ))}
             </div>
             <ProgrammeDetail />
+            <CtaRow
+              text={<>Seule la soirée concerts est payante : <span className="text-manche">12 € en prévente</span>.</>}
+              primary={{ label: "Prendre mon billet", href: "#billets" }}
+              secondary={{ label: "Voir le plan du site", href: "#plan" }}
+            />
           </div>
         </section>
 
@@ -339,6 +401,14 @@ export default function App() {
                 <p className="mt-2 text-lg text-white/80">{s.label}</p>
               </BlurFade>
             ))}
+          </div>
+          <div className="mx-auto max-w-6xl">
+            <CtaRow
+              dark
+              text={<>Tu veux faire souffler Grand Air avec nous ?</>}
+              primary={{ label: "Devenir ambassadeur", onClick: openAmbassadeurs }}
+              secondary={{ label: "Prendre mon billet", href: "#billets" }}
+            />
           </div>
         </section>
 
@@ -368,6 +438,11 @@ export default function App() {
                 </BlurFade>
               ))}
             </div>
+            <CtaRow
+              text={<>Le gobelet, le tote bag et le merch t'attendent au parc.</>}
+              primary={{ label: "Je viens au festival", href: "#billets" }}
+              secondary={{ label: "Comment venir", href: "#infos" }}
+            />
           </div>
         </section>
 
@@ -413,11 +488,16 @@ export default function App() {
             <div className="mt-16">
               <SiteMap />
             </div>
+            <CtaRow
+              text={<>Tout est prêt ? <span className="text-manche">On se voit au parc</span> les 29 et 30 mai.</>}
+              primary={{ label: "Prendre mon billet", href: "#billets" }}
+              secondary={{ label: "Revoir le programme", href: "#programme" }}
+            />
           </div>
         </section>
 
         {/* ---------- Ambassadeurs ---------- */}
-        <Ambassadeurs />
+        <AmbassadeursTeaser />
 
         {/* ---------- Billetterie ---------- */}
         <Ticketing />
@@ -447,6 +527,7 @@ export default function App() {
           <p className="text-sm opacity-90">Site conçu par l'agence ÉCHO</p>
         </div>
       </footer>
+      <AmbassadeursModal />
     </div>
   )
 }
