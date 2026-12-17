@@ -89,7 +89,7 @@ const ON_SITE: { picto: PictoName; title: string; text: string }[] = [
 ]
 
 function Logo({ className }: { className?: string }) {
-  return <img src="img/logo_principal.png" alt="Grand Air" className={cn("h-auto select-none", className)} draggable={false} />
+  return <img src="img/logo-grand-air.png" alt="Grand Air" className={cn("h-auto select-none", className)} draggable={false} />
 }
 
 /** Bandeau d'appel à l'action réutilisé entre les sections. */
