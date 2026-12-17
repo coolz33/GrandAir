@@ -350,8 +350,8 @@ export default function App() {
             </BlurFade>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
               {GOODIES.map((g, i) => (
-                <BlurFade key={g.label} inView delay={0.08 * i}>
-                  <Float distance={18 + i * 10}><figure className="group rounded-[2rem] bg-white p-6 shadow-[0_8px_0_#9bd8ff] transition hover:-translate-y-1">
+                <BlurFade key={g.label} inView delay={0.08 * i} className="h-full">
+                  <Float distance={24} className="h-full"><figure className="group h-full rounded-[2rem] bg-white p-6 shadow-[0_8px_0_#9bd8ff] transition hover:-translate-y-1">
                     <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-ciel-pale">
                       <img
                         src={g.src}
