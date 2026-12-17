@@ -5,6 +5,8 @@ import { BlurFade } from "@/components/ui/blur-fade"
 import { NumberTicker } from "@/components/ui/number-ticker"
 import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { cn } from "@/lib/utils"
+import { dbOn, deposerCandidature } from "@/lib/db"
+import { RgpdNotice } from "@/components/rgpd"
 
 /**
  * Programme ambassadeurs Grand Air.
@@ -68,6 +70,8 @@ function AmbassadeursContent() {
   const [step, setStep] = useState(0)
   const [f, setF] = useState<Form>(EMPTY)
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((s) => ({ ...s, [k]: v }))
   const toggle = (k: "networks" | "commitments", v: string) =>
     setF((s) => ({ ...s, [k]: s[k].includes(v) ? s[k].filter((x) => x !== v) : [...s[k], v] }))
@@ -78,9 +82,35 @@ function AmbassadeursContent() {
     f.motivation.trim().length >= 30 && f.plan.trim().length >= 30 && f.commitments.length === COMMITMENTS.length && f.consent,
   ]
   const next = () => valid[step] && setStep((s) => Math.min(2, s + 1))
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (valid.every(Boolean)) setSent(true)
+    if (!valid.every(Boolean) || sending) return
+    if (dbOn) {
+      setSending(true)
+      setError(null)
+      try {
+        await deposerCandidature({
+          prenom: f.firstName,
+          nom: f.lastName,
+          email: f.email,
+          trancheAge: f.age,
+          ville: f.city,
+          reseaux: f.networks,
+          compte: f.handle,
+          audience: f.audience,
+          motivation: f.motivation,
+          plan: f.plan,
+          engagements: f.commitments,
+          consentement: f.consent,
+        })
+      } catch {
+        setError("Ta candidature n'a pas pu être envoyée. Vérifie ta connexion et réessaie dans un instant.")
+        setSending(false)
+        return
+      }
+      setSending(false)
+    }
+    setSent(true)
   }
 
   return (
@@ -180,7 +210,7 @@ function AmbassadeursContent() {
                 L'équipe Grand Air étudie ta candidature et te répond par e-mail (<strong>{f.email}</strong>) sous 7 jours. Si tu es retenu·e, tu
                 recevras ton code de vente à 10 € et ton kit de com.
               </p>
-              <p className="mx-auto mt-6 max-w-md rounded-xl bg-crepuscule/50 px-4 py-2 text-sm">Maquette : aucune donnée n'a été envoyée.</p>
+              {!dbOn && <p className="mx-auto mt-6 max-w-md rounded-xl bg-crepuscule/50 px-4 py-2 text-sm">Mode démo : aucune donnée n'a été envoyée.</p>}
               <button type="button" onClick={() => { setSent(false); setStep(0); setF(EMPTY) }} className="mt-6 font-bold underline decoration-manche decoration-2 underline-offset-4">
                 Remplir une autre candidature
               </button>
@@ -266,6 +296,10 @@ function AmbassadeursContent() {
                         <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#ff5a1f]" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} />
                         J'accepte que l'association Les Pieds sur Terre utilise ces informations pour étudier ma candidature.
                       </label>
+                      <RgpdNotice>
+                        Tes réponses ne sont lues que par l'équipe Grand Air. Si ta candidature n'est pas retenue, elle est supprimée 6 mois après
+                        notre réponse ; sinon, 1 an après le festival. Tu peux retirer ton accord à tout moment.
+                      </RgpdNotice>
                     </fieldset>
                   )}
                 </motion.div>
@@ -291,16 +325,17 @@ function AmbassadeursContent() {
                 ) : (
                   <ShimmerButton
                     type="submit"
-                    disabled={!valid[2]}
+                    disabled={!valid[2] || sending}
                     background="#ff5a1f"
                     shimmerColor="#ffffff"
                     borderRadius="999px"
                     className="px-7 py-3 font-display text-lg text-white shadow-[0_6px_0_#1b1650] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Envoyer ma candidature
+                    {sending ? "Envoi…" : "Envoyer ma candidature"}
                   </ShimmerButton>
                 )}
               </div>
+              {error && <p className="mt-4 rounded-xl bg-crepuscule/60 px-4 py-2 text-sm" role="alert">{error}</p>}
             </form>
           )}
         </div>

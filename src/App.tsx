@@ -7,6 +7,7 @@ import { WordRotate } from "@/components/ui/word-rotate"
 import { CupWaves } from "@/components/waves"
 import { Ambiance } from "@/components/ambiance"
 import { AmbassadeursModal, openAmbassadeurs } from "@/components/ambassadeurs"
+import { ConfidentialiteModal, openConfidentialite } from "@/components/rgpd"
 import { ProgrammeDetail } from "@/components/programme-detail"
 import { Picto, type PictoName } from "@/components/pictos"
 import { SiteMap } from "@/components/site-map"
@@ -549,10 +550,16 @@ export default function App() {
           <p className="text-sm">
             Grand Air 2027 · Un festival de l'association Les Pieds sur Terre · Lyon
           </p>
-          <p className="text-sm opacity-90">Site conçu par l'agence ÉCHO</p>
+          <p className="flex flex-col items-center gap-1 text-sm opacity-90 md:items-end">
+            <button type="button" onClick={openConfidentialite} className="font-bold underline decoration-white/60 decoration-2 underline-offset-4 hover:decoration-white">
+              Confidentialité & RGPD
+            </button>
+            <span>Site conçu par l'agence ÉCHO</span>
+          </p>
         </div>
       </footer>
       <AmbassadeursModal />
+      <ConfidentialiteModal />
     </div>
   )
 }

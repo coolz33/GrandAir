@@ -5,6 +5,8 @@ import { MagicCard } from "@/components/ui/magic-card"
 import { ShimmerButton } from "@/components/ui/shimmer-button"
 import { cn } from "@/lib/utils"
 import { STRIPE_PAYMENT_LINK } from "@/config"
+import { creerCommande, dbOn } from "@/lib/db"
+import { RgpdNotice } from "@/components/rgpd"
 
 /**
  * Billetterie Grand Air 2027 (maquette).
@@ -87,6 +89,7 @@ export function Ticketing() {
   const [code, setCode] = useState("")
   const [newsletter, setNewsletter] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
+  const [sending, setSending] = useState(false)
   const stripeOn = STRIPE_PAYMENT_LINK.length > 0
 
   // Retour de Stripe : ?paiement=ok (succès) ou ?paiement=annule
@@ -117,15 +120,37 @@ export function Ticketing() {
   const onlyKids = count > 0 && lines.every((l) => l.t.price === 0)
   const canSubmit = count > 0 && !onlyKids && name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && accept
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (!canSubmit) return
-    const ref = "GA27-" + Math.random().toString(36).slice(2, 8).toUpperCase()
+    if (!canSubmit || sending) return
+    const ref = "GA27-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("")
+    let finalTotal = total
+
+    // Enregistrement en base (statut « en attente ») avant le paiement
+    if (dbOn) {
+      setSending(true)
+      setNotice(null)
+      try {
+        finalTotal = await creerCommande({
+          reference: ref,
+          nom: name.trim(),
+          email: email.trim(),
+          quantite: count,
+          code: codeOk ? code.trim().toUpperCase() : null,
+          newsletter,
+        })
+      } catch {
+        setSending(false)
+        setNotice("La réservation n'a pas pu être enregistrée. Vérifie ta connexion et réessaie dans un instant.")
+        return
+      }
+      setSending(false)
+    }
 
     if (stripeOn) {
       // Paiement Stripe (Payment Link) : e-mail pré-rempli, code ambassadeur appliqué
       // comme code promo Stripe, choix newsletter transmis dans la référence.
-      sessionStorage.setItem(PENDING_KEY, JSON.stringify({ ref, name: name.trim(), email: email.trim(), qty, total, newsletter }))
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify({ ref, name: name.trim(), email: email.trim(), qty, total: finalTotal, newsletter }))
       const url = new URL(STRIPE_PAYMENT_LINK)
       url.searchParams.set("prefilled_email", email.trim())
       url.searchParams.set("locale", "fr")
@@ -135,7 +160,7 @@ export function Ticketing() {
       return
     }
 
-    setBooking({ ref, name: name.trim(), email: email.trim(), lines, total, newsletter, paid: false })
+    setBooking({ ref, name: name.trim(), email: email.trim(), lines, total: finalTotal, newsletter, paid: false })
     requestAnimationFrame(() => document.getElementById("billets")?.scrollIntoView({ behavior: "smooth" }))
   }
 
@@ -352,19 +377,23 @@ export function Ticketing() {
 
                 <ShimmerButton
                   type="submit"
-                  disabled={!canSubmit}
+                  disabled={!canSubmit || sending}
                   background="#ff5a1f"
                   shimmerColor="#ffffff"
                   borderRadius="999px"
                   className="mt-6 w-full py-3 font-display text-lg text-white shadow-[0_6px_0_#1b1650] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  {total > 0 ? `${stripeOn ? "Payer" : "Réserver"} · ${euro(total)}` : "Réserver"}
+                  {sending ? "Enregistrement…" : total > 0 ? `${stripeOn ? "Payer" : "Réserver"} · ${euro(total)}` : "Réserver"}
                 </ShimmerButton>
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-nuit/60">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
                   {stripeOn ? "Paiement sécurisé par Stripe · CB, Apple Pay, Google Pay" : "Mode démo : le paiement Stripe n'est pas encore configuré"}
                 </p>
                 {notice && <p className="mt-3 rounded-xl bg-crepuscule/60 px-3 py-2 text-sm" role="status">{notice}</p>}
+                <RgpdNotice className="mt-4">
+                  Tes nom et e-mail servent à gérer ta réservation et t'envoyer tes billets. Le paiement est traité par Stripe : on ne voit
+                  jamais ta carte. La newsletter n'est envoyée que si tu as coché la case.
+                </RgpdNotice>
               </div>
             </aside>
           </form>
