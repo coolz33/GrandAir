@@ -75,7 +75,34 @@ Ensuite, dans **Stripe → Développeurs → Webhooks → Ajouter un endpoint** 
 
 Pour tester, fais un achat avec la carte de test `4242 4242 4242 4242`. La commande doit passer à `payee` dans **Table Editor → commandes**.
 
-## 5. Suivre le festival
+## 5. Back office de l'équipe
+
+Le back office est en ligne sur **https://coolz33.github.io/GrandAir/admin.html**. La page n'est pas liée depuis le site et n'est pas indexée par les moteurs de recherche.
+
+Il permet de :
+
+- suivre les commandes ;
+- valider ou refuser les candidatures, ce qui crée l'ambassadeur et son code ;
+- activer ou désactiver un code ambassadeur ;
+- exporter la newsletter ;
+- répondre aux demandes RGPD (export et effacement) et lancer la purge.
+
+Sans base branchée, il s'ouvre en **mode démo** avec des données fictives.
+
+**Mise en place, une seule fois :**
+
+1. Dans **SQL Editor**, exécute `supabase/backoffice.sql` (après `schema.sql`).
+2. Dans **Authentication → Sign In / Providers**, désactive **Allow new users to sign up**. Seule l'équipe doit avoir un compte.
+3. Dans **Authentication → Users → Add user**, crée un compte (e-mail + mot de passe) pour chaque membre de l'équipe.
+4. Ajoute chaque membre à l'équipe :
+   ```sql
+   insert into equipe (user_id, email)
+   select id, email from auth.users where email = 'prenom@exemple.fr';
+   ```
+   Un compte qui n'est pas dans `equipe` ne voit **aucune** donnée, même connecté.
+5. Dans **Authentication → URL Configuration**, ajoute `https://coolz33.github.io/GrandAir/admin.html` aux Redirect URLs (pour « Mot de passe oublié »).
+
+## 6. Suivre le festival en SQL
 
 Dans **SQL Editor** :
 
@@ -85,7 +112,7 @@ select * from classement_ambassadeurs;    -- qui a vendu le plus
 select * from newsletter_active;          -- liste d'envoi (exportable en CSV)
 ```
 
-## 6. RGPD : purge automatique
+## 7. RGPD : purge automatique
 
 La fonction `purger_donnees()` applique les durées annoncées dans la politique de confidentialité du site :
 

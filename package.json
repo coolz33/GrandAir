@@ -15,6 +15,7 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@fontsource/bagel-fat-one": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
