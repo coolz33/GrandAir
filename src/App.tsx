@@ -180,6 +180,14 @@ export default function App() {
           <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={reduce ? undefined : { y: skyY }}>
             <Sky />
           </motion.div>
+          {/* Photo (desktop) : grand calque à droite, fondu sur les 4 côtés */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[72%] items-center pt-10 md:flex lg:w-[66%]">
+            <BlurFade delay={0.3} direction="left" className="w-full">
+              <motion.div style={reduce ? undefined : { y: photoY, scale: photoScale }}>
+                <img src="img/hero-parc-concert.png" alt="" className="hero-photo w-full max-w-none" />
+              </motion.div>
+            </BlurFade>
+          </div>
           <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 pt-14 pb-10 md:grid-cols-[1fr_1.15fr] md:pb-0 md:gap-10 md:pt-20">
             <motion.div className="md:pb-20" style={reduce ? undefined : { y: textY, opacity: textOpacity }}>
               <BlurFade delay={0.05}>
@@ -217,16 +225,15 @@ export default function App() {
               </BlurFade>
             </motion.div>
 
-            <BlurFade delay={0.3} direction="left" className="relative md:self-start md:-mt-10 lg:-mt-16">
-              <motion.div style={reduce ? undefined : { y: photoY, scale: photoScale }} className="origin-bottom">
+            {/* Photo (mobile : sous le texte) */}
+            <div className="-mx-5 md:hidden">
               <img
                 src="img/hero-parc-concert.png"
                 alt="Le parc en fin de journée : la grande scène, les arbres et le public sur la pelouse"
                 fetchPriority="high"
-                className="hero-photo relative mt-2 w-[115%] max-w-none md:mt-0 md:-ml-10 md:w-[135%] lg:w-[140%]"
+                className="hero-photo w-full scale-110"
               />
-              </motion.div>
-            </BlurFade>
+            </div>
           </div>
           <CupWaves className="relative z-20 -mt-6 h-24 md:-mt-10 md:h-36" />
         </section>
