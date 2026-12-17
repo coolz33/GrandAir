@@ -295,7 +295,6 @@ export function Ticketing() {
 
                 <label className="mt-4 block rounded-2xl bg-ciel-pale p-3">
                   <span className="text-sm font-bold">Code ambassadeur (facultatif)</span>
-                  <span className="block text-xs text-nuit/60">Un ambassadeur t'a donné un code ? La soirée passe à 10 €.</span>
                   <input
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
