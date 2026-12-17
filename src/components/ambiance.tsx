@@ -33,10 +33,10 @@ const VALUES = [
     facts: ["5 groupes lyonnais", "30 créateurs", "Food trucks du coin"],
   },
   {
-    id: "zero-jetable",
+    id: "eco-responsable",
     n: "03",
-    kicker: "0",
-    title: "jetable",
+    kicker: "100 %",
+    title: "éco-responsable",
     color: "bg-parc text-white",
     img: "img/app_gobelet.png",
     alt: "Gobelet réutilisable Grand Air",

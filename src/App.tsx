@@ -413,13 +413,19 @@ export default function App() {
             {[
               { n: 30, suffix: "", label: "créateurs au marché" },
               { n: 5, suffix: "", label: "groupes lyonnais samedi soir" },
-              { n: 0, suffix: " €", label: "le marché et tout le dimanche" },
+              { word: "Entrée libre", label: "tout le reste : marché, ateliers et tout le dimanche" },
             ].map((s, i) => (
               <BlurFade key={s.label} inView delay={0.1 * i}>
-                <p className="font-display text-6xl text-ciel md:text-7xl">
-                  <NumberTicker value={s.n} className="text-ciel" />
-                  {s.suffix}
-                </p>
+                {"word" in s ? (
+                  <p className="flex min-h-[1em] items-center justify-center font-display text-5xl leading-none text-ciel md:h-[1em] md:text-6xl lg:text-7xl">
+                    <span className="whitespace-nowrap text-[0.8em]">{s.word}</span>
+                  </p>
+                ) : (
+                  <p className="font-display text-6xl leading-none text-ciel md:text-7xl">
+                    <NumberTicker value={s.n} className="text-ciel" />
+                    {s.suffix}
+                  </p>
+                )}
                 <p className="mt-2 text-lg text-white/80">{s.label}</p>
               </BlurFade>
             ))}
